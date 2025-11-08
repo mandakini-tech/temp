@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Emotion Detection App</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <h1 >🎭 Emotion Detection</h1>
+      <div class="nav-buttons">
+        <button onclick="openKaggle()">📷 Detect Emotion</button>
+        <button id="musicBtn">🎵 Random Music</button>
+        <button id="notesBtn">📝 Notes</button>
+      </div>
+    </nav>
+
+    <div id="main">
+      <div id="background-section">
+        <h2>Welcome!</h2>
+        <p>Click "Detect Emotion" to start your camera.</p>
+      </div>
+
+      <div id="camera-section" class="hidden">
+        <img id="video" src="{{ url_for('video_feed') }}" />
+        <button id="stopBtn">🛑 Stop Camera</button>
+      </div>
+
+      <div id="notes-section" class="hidden">
+        <h2>Notes</h2>
+        <input type="text" id="noteInput" placeholder="Write a note..." />
+        <button id="addNote">Add</button>
+        <ul id="noteList"></ul>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
